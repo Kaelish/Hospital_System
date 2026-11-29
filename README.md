@@ -5,7 +5,7 @@ This is a small interactive website demonstrating JavaScript object concepts and
 Open `index.html` in a browser to view the site. For a simple local server (recommended):
 
 ```
-# from the folder "JavaScript Basic Course Objects"
+# from the folder "Hospital_System"
 python -m http.server 8000
 # then open http://localhost:8000 in your browser
 ```
