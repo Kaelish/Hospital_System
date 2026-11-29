@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cebu General Hospital — Clinical Operations Portal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/layout.css">
+  <link rel="stylesheet" href="src/css/components.css">
+</head>
+<body>
+
+  <!-- STICKY TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo">
+        <img src="assets/images/logo.png" alt="Cebu General Hospital Logo">
+        <div class="brand-text">
+          <span class="brand-title">Cebu General Hospital</span>
+          <span class="brand-tagline">Clinical Operations Portal</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#metrics">Overview</a></li>
+        <li><a href="#actions">Operations</a></li>
+        <li><a href="#patients">Patients</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <button class="btn btn-sm btn-outline" onclick="showHospitalInfo()">
+          ℹ️ Facility Info
+        </button>
+        <button class="btn btn-sm btn-success" onclick="addPatient()">
+          ➕ Admit Patient
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION (Single-Page Landing Banner) -->
+  <header id="hero" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Live Clinical System &bull; 24/7 Care Operational</span>
+        </div>
+
+        <h1 class="hero-title">
+          Excellence in Healthcare,<br>
+          <span class="gradient-text">Compassion in Every Care.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Welcome to Cebu General Hospital. A unified clinical landing portal featuring real-time bed telemetry, smart department routing, inpatient records, and modular JavaScript design patterns.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="showHospitalInfo()">
+            ℹ️ Institutional Overview
+          </button>
+          <button class="btn btn-success btn-lg" onclick="addPatient()">
+            ➕ Register New Patient
+          </button>
+          <a href="#architecture" class="btn btn-ghost-light btn-lg">
+            🧩 View JS Architecture
+          </a>
+        </div>
+
+        <div class="hero-quick-stats">
+          <div class="hero-stat-item">
+            <span class="hero-stat-value" id="hero-stat-beds">25/30</span>
+            <span class="hero-stat-label">Available Beds</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-value" id="hero-stat-patients">5</span>
+            <span class="hero-stat-label">Active Inpatients</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-value" id="hero-stat-depts">5</span>
+            <span class="hero-stat-label">Clinical Wings</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="assets/images/CGHC Telemetry.jpg" alt="Cebu General Hospital Clinical Telemetry Dashboard">
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: LIVE SYSTEM METRICS (VARIABLES, OBJECTS & SINGLETON) -->
+  <section id="metrics" class="metrics-section">
+    <div class="container">
+      <div class="section-badge">Live System Metrics</div>
+      <h2 class="section-title">Hospital Operational Overview</h2>
+      <p class="section-desc">Real-time capacity telemetry powered by Variables, Objects, and the Configuration Singleton.</p>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon-box blue-bg">🏨</div>
+          <div class="metric-details">
+            <span class="metric-label">Hospital Name</span>
+            <h3 class="metric-value" id="display-hospital-name">Cebu General Hospital</h3>
+            <span class="metric-subtext">Official Facility Identity</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-box green-bg">🛏️</div>
+          <div class="metric-details">
+            <span class="metric-label">Available Inpatient Beds</span>
+            <h3 class="metric-value highlight" id="display-beds">25</h3>
+            <span class="metric-subtext">Live Ward Capacity</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-box purple-bg">
+            <img src="assets/images/doctor-avatar.svg" alt="Dr. Maria Santos">
+          </div>
+          <div class="metric-details">
+            <span class="metric-label">Attending Chief Doctor</span>
+            <h3 class="metric-value text-normal" id="display-doctor-name">Dr. Maria Santos</h3>
+            <span class="metric-subtext" id="display-doctor-sub">Pediatrics &bull; Room 302</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-box amber-bg">🛡️</div>
+          <div class="metric-details">
+            <span class="metric-label">Accreditation &amp; Hours</span>
+            <h3 class="metric-value text-normal" id="display-accreditation">CGH-CEB-003 &bull; Level 3</h3>
+            <span class="metric-subtext" id="display-hours">24/7 Emergency &amp; Inpatient Care</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Ward Occupancy Bar -->
+      <div class="capacity-banner">
+        <div class="capacity-header">
+          <span class="capacity-title">📊 Real-Time Inpatient Ward Occupancy</span>
+          <span class="capacity-numbers" id="capacity-summary">5 Occupied &bull; 25 Available (17% Utilization)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="capacity-progress-fill" style="width: 17%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CLINICAL OPERATIONS & LIVE ACTIVITY LOG -->
+  <section id="actions" class="operations-section">
+    <div class="container">
+      <div class="section-badge">Interactive Controls</div>
+      <h2 class="section-title">Clinical System Actions</h2>
+      <p class="section-desc">Execute admissions, inspect Singleton facility records, and monitor live clinical events.</p>
+
+      <div class="operations-layout">
+        <div class="action-cards-grid">
+          <div class="action-card">
+            <div>
+              <div class="action-header">
+                <span class="action-icon">ℹ️</span>
+                <h3>Hospital Information</h3>
+              </div>
+              <p style="margin-top: 10px;">
+                Inspect centralized facility accreditation, emergency hotline, triage protocols, and verify the <code>HospitalConfig</code> Singleton instance.
+              </p>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="showHospitalInfo()">
+              View Institutional Overview
+            </button>
+          </div>
+
+          <div class="action-card highlighted-action">
+            <div>
+              <div class="action-header">
+                <span class="action-icon">➕</span>
+                <h3>Inpatient Admission</h3>
+              </div>
+              <p style="margin-top: 10px;">
+                Admit a patient via the <code>patientFactory()</code> pattern with automated ward, room, priority, and physician routing.
+              </p>
+            </div>
+            <button class="btn btn-success btn-block" onclick="addPatient()">
+              Open Admission Form
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Clinical Activity Feed -->
+        <aside class="activity-panel">
+          <div class="activity-panel-header">
+            <h3>🕒 Live Clinical Activity</h3>
+            <span class="badge badge-violet">Event Stream</span>
+          </div>
+          <ul class="activity-list" id="activity-feed-list"></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PATIENT DIRECTORY TABLE (ARRAYS + FUNCTIONS) -->
+  <section id="patients" class="directory-section">
+    <div class="container">
+      <div class="section-badge">Inpatient Registry</div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
+        <div>
+          <h2 class="section-title">Registered Patient Directory</h2>
+          <p class="section-desc" style="margin-bottom: 0;">Search, filter by clinical wing, inspect patient charts, or process discharges.</p>
+        </div>
+        <button class="btn btn-success" onclick="addPatient()">
+          ➕ Admit New Patient
+        </button>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="directory-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="patient-search-input" placeholder="Search by Patient ID, name, or ward...">
+        </div>
+
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="All" onclick="setDepartmentFilter('All')">All Active</button>
+          <button class="filter-pill" data-filter="Emergency" onclick="setDepartmentFilter('Emergency')">Emergency</button>
+          <button class="filter-pill" data-filter="Pediatrics" onclick="setDepartmentFilter('Pediatrics')">Pediatrics</button>
+          <button class="filter-pill" data-filter="Cardiology" onclick="setDepartmentFilter('Cardiology')">Cardiology</button>
+          <button class="filter-pill" data-filter="Surgery" onclick="setDepartmentFilter('Surgery')">Surgery</button>
+          <button class="filter-pill" data-filter="ICU" onclick="setDepartmentFilter('ICU')">ICU</button>
+          <button class="filter-pill" data-filter="Discharged" onclick="setDepartmentFilter('Discharged')">Discharged</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th>Patient ID</th>
+              <th>Patient &amp; Physician</th>
+              <th>Department &amp; Ward</th>
+              <th>Priority &amp; Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patient-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CLINICAL DEPARTMENTS (ARRAY 2) -->
+  <section id="departments" class="departments-section">
+    <div class="container">
+      <div class="section-badge">Hospital Divisions</div>
+      <h2 class="section-title">Clinical Departments</h2>
+      <p class="section-desc">Specialized hospital wings with direct department admission routing.</p>
+
+      <div class="departments-grid" id="departments-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: LIVE MODULAR ARCHITECTURE INSPECTOR -->
+  <section id="architecture" class="architecture-section">
+    <div class="container">
+      <div class="section-badge">Modular System Blueprint</div>
+      <h2 class="section-title">JavaScript Architecture Inspector</h2>
+      <p class="section-desc">Each architectural concept lives in its own file inside <code>src/js/</code> and updates live as you interact with the portal.</p>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <div class="arch-card-header">
+            <h3>1. Variables</h3>
+            <span class="arch-file-tag">src/js/variables.js</span>
+          </div>
+          <p>Holds global hospital identity, bed counts, shift status, and filter state.</p>
+          <div class="arch-live-output" id="arch-out-variables"></div>
+        </div>
+
+        <div class="arch-card">
+          <div class="arch-card-header">
+            <h3>2. Objects</h3>
+            <span class="arch-file-tag">src/js/objects.js</span>
+          </div>
+          <p>Models structured clinical entities like the attending doctor and readiness telemetry.</p>
+          <div class="arch-live-output" id="arch-out-objects"></div>
+        </div>
+
+        <div class="arch-card">
+          <div class="arch-card-header">
+            <h3>3. Arrays</h3>
+            <span class="arch-file-tag">src/js/arrays.js</span>
+          </div>
+          <p>Stores dynamic collections of admitted patients, hospital wings, and activity events.</p>
+          <div class="arch-live-output" id="arch-out-arrays"></div>
+        </div>
+
+        <div class="arch-card">
+          <div class="arch-card-header">
+            <h3>4. Functions</h3>
+            <span class="arch-file-tag">src/js/functions.js</span>
+          </div>
+          <p>Encapsulates admissions, discharges, filtering, modals, toasts, and DOM synchronization.</p>
+          <div class="arch-live-output" id="arch-out-functions"></div>
+        </div>
+
+        <div class="arch-card">
+          <div class="arch-card-header">
+            <h3>5. Factory Function</h3>
+            <span class="arch-file-tag">src/js/factory.js</span>
+          </div>
+          <p>Uses a <code>switch</code> statement to construct department-specific patient admission records.</p>
+          <div class="arch-live-output" id="arch-out-factory"></div>
+        </div>
+
+        <div class="arch-card">
+          <div class="arch-card-header">
+            <h3>6. Singleton</h3>
+            <span class="arch-file-tag">src/js/singleton.js</span>
+          </div>
+          <p>Guarantees one shared, frozen <code>HospitalConfig</code> instance across the whole app.</p>
+          <div class="arch-live-output" id="arch-out-singleton"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="assets/images/logo.svg" alt="Cebu General Hospital Logo">
+          <h3>Cebu General Hospital</h3>
+        </div>
+        <p>Providing patient-centered healthcare with clinical integrity and medical excellence across Cebu.</p>
+        <small>&copy; 2026 Cebu General Hospital &bull; BSIT-IV-A Modular JavaScript Portal</small>
+      </div>
+
+      <div class="footer-links">
+        <h4>System Navigation</h4>
+        <ul>
+          <li><a href="#hero">Back to Top</a></li>
+          <li><a href="#metrics">Operational Metrics</a></li>
+          <li><a href="#actions">Clinical Controls</a></li>
+          <li><a href="#patients">Patient Registry</a></li>
+          <li><a href="#departments">Departments</a></li>
+          <li><a href="#architecture">JS Architecture</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Emergency Contact</h4>
+        <p>🚨 Hotline: (032) 412-9000</p>
+        <p>📍 Location: Osmeña Blvd, Cebu City</p>
+        <p>⏰ Open: 24 Hours, 7 Days a Week</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: INSTITUTIONAL OVERVIEW (SINGLETON + VARIABLES + OBJECTS) -->
+  <div class="modal-backdrop" id="hospital-info-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-labelledby="hospital-info-title">
+      <div class="modal-header">
+        <h3 id="hospital-info-title">🏥 Institutional Overview (Singleton)</h3>
+        <button class="modal-close" onclick="closeModal('hospital-info-modal')" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="hospital-info-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeModal('hospital-info-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INPATIENT ADMISSION FORM (FACTORY FUNCTION) -->
+  <div class="modal-backdrop" id="admission-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-labelledby="admission-modal-title">
+      <div class="modal-header">
+        <h3 id="admission-modal-title">➕ Register Inpatient Admission</h3>
+        <button class="modal-close" onclick="closeModal('admission-modal')" aria-label="Close">&times;</button>
+      </div>
+      <form id="admission-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="patient-name">Patient Full Name *</label>
+            <input type="text" id="patient-name" class="form-control" placeholder="e.g., Gabriela Silang" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patient-age">Age</label>
+              <input type="number" id="patient-age" class="form-control" min="0" max="120" placeholder="e.g., 29">
+            </div>
+            <div class="form-group">
+              <label for="patient-gender">Gender</label>
+              <select id="patient-gender" class="form-control">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Unspecified">Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="patient-department">Assigned Department (Factory Switch) *</label>
+            <select id="patient-department" class="form-control">
+              <option value="Emergency">Emergency &amp; Critical Care Wing</option>
+              <option value="Pediatrics">Pediatrics &amp; Child Health Center</option>
+              <option value="Cardiology">Cardiology &amp; Vascular Unit</option>
+              <option value="Surgery">General Surgery &amp; Operating Suite</option>
+              <option value="ICU">Intensive Care Unit (ICU)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="patient-notes">Chief Complaint / Clinical Notes</label>
+            <textarea id="patient-notes" class="form-control" rows="2" placeholder="Symptoms, triage vitals, or initial assessment..."></textarea>
+          </div>
+
+          <div class="factory-preview-box" id="factory-routing-preview"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('admission-modal')">Cancel</button>
+          <button type="submit" class="btn btn-success">Confirm Admission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PATIENT CHART VIEWER -->
+  <div class="modal-backdrop" id="patient-chart-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-labelledby="patient-chart-title">
+      <div class="modal-header">
+        <h3 id="patient-chart-title">📋 Inpatient Clinical Chart</h3>
+        <button class="modal-close" onclick="closeModal('patient-chart-modal')" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="patient-chart-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeModal('patient-chart-modal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Modular JavaScript Architecture (Ordered by Dependency) -->
+  <script src="src/js/variables.js"></script>
+  <script src="src/js/singleton.js"></script>
+  <script src="src/js/objects.js"></script>
+  <script src="src/js/arrays.js"></script>
+  <script src="src/js/factory.js"></script>
+  <script src="src/js/functions.js"></script>
+  <script src="src/js/main.js"></script>
+</body>
+</html>
